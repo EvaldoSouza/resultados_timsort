@@ -4,17 +4,16 @@ import seaborn as sns
 import os
 
 # --- CONFIGURAÇÕES GERAIS ---
-ARQUIVO_CSV = "comparativo_final.csv"
-DIRETORIO_GRAFICOS = "graficos_2"
+ARQUIVO_CSV = "comparativo_final_C.csv"
+DIRETORIO_GRAFICOS = "graficos_C"
 ORDEM_ALGORITMOS = [
-    "timsort", 
-    "library_sort", 
-    "insertion_sort_otimizado", 
-    "selection_sort", 
-    "bubble_sort"
+    "timsort",
+    "insertionSort", 
+    "selectionSort", 
+    "bubbleSort"
 ]
-TAMANHO_MEDIO_COMPLETO = 10000
-TAMANHO_FOCO_MEMORIA = 100000
+TAMANHO_MEDIO_COMPLETO = 1000000
+TAMANHO_FOCO_MEMORIA = 1000000
 
 def gerar_graficos_de_linha(df):
     """Gera gráficos de linha para Tempo e Memória vs. Tamanho da Entrada."""
@@ -26,7 +25,7 @@ def gerar_graficos_de_linha(df):
         df_filtrado = df[df['tipo_dado'] == tipo]
 
         # Gráfico de Tempo
-        plt.figure(figsize=(12, 7))
+        plt.figure(figsize=(14, 8))
         ax = sns.lineplot(data=df_filtrado, x='tamanho_dado', y='tempo_s', hue='algoritmo', style='algoritmo', marker='o', markersize=8)
         ax.set_title(f'Tempo de Execução vs. Tamanho da Entrada (Dados: {tipo.replace("_", " ").title()})', fontsize=16)
         ax.set_xlabel('Tamanho da Entrada (N)', fontsize=12)
@@ -58,7 +57,7 @@ def gerar_graficos_de_barras_comparativos(df):
     print(f"  > Processando comparativo completo para N = {TAMANHO_MEDIO_COMPLETO}")
     df_medio = df[df['tamanho_dado'] == TAMANHO_MEDIO_COMPLETO]
     if not df_medio.empty:
-        plt.figure(figsize=(14, 8))
+        plt.figure(figsize=(20, 14))
         ax = sns.barplot(data=df_medio, x='tipo_dado', y='tempo_s', hue='algoritmo')
         ax.set_title(f'Comparativo de Tempo de Execução para N = {TAMANHO_MEDIO_COMPLETO}', fontsize=16)
         ax.set_xlabel('Tipo de Entrada', fontsize=12)
@@ -94,7 +93,7 @@ def gerar_graficos_de_memoria_especificos(df):
     print(f"  > Processando memória para N = {TAMANHO_MEDIO_COMPLETO}")
     df_10k = df[df['tamanho_dado'] == TAMANHO_MEDIO_COMPLETO]
     if not df_10k.empty:
-        plt.figure(figsize=(14, 8))
+        plt.figure(figsize=(18, 10))
         ax = sns.barplot(data=df_10k, x='tipo_dado', y='pico_memoria_kb', hue='algoritmo')
         ax.set_title(f'Pico de Memória para N = {TAMANHO_MEDIO_COMPLETO}', fontsize=16)
         ax.set_xlabel('Tipo de Entrada', fontsize=12)
@@ -134,6 +133,7 @@ def main():
         os.makedirs(DIRETORIO_GRAFICOS)
 
     sns.set_theme(style="whitegrid")
+    df = df[df['tamanho_dado'] != 10000000]
     df['algoritmo'] = pd.Categorical(df['algoritmo'], categories=ORDEM_ALGORITMOS, ordered=True)
     df.sort_values('algoritmo', inplace=True)
 

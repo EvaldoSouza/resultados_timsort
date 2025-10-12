@@ -2,7 +2,7 @@ import pandas as pd
 
 # --- CONFIGURAÇÕES ---
 # Nome do arquivo de entrada que você quer organizar
-ARQUIVO_ENTRADA = "resultados_benchmark_comparativo.csv"
+ARQUIVO_ENTRADA = "comparativo_final_C.csv"
 
 # Nome do novo arquivo que será criado com os dados organizados
 ARQUIVO_SAIDA = "resultados_organizados_algoritmo.csv"

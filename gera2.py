@@ -3,7 +3,7 @@ import os
 
 # --- CONFIGURAÇÕES GERAIS ---
 # Defina os 4 tamanhos de lista que você deseja gerar
-TAMANHOS = [1000, 10000, 100000, 1000000]
+TAMANHOS = [1000, 10000, 100000, 1000000, 10000000]
 
 # Diretório principal onde os conjuntos de dados serão salvos
 DIRETORIO_PRINCIPAL = "conjuntos_de_teste"
